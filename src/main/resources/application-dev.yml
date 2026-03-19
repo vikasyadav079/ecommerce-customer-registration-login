@@ -33,6 +33,11 @@ app:
         - http://localhost:3000
         - http://localhost:5173
 
+management:
+  endpoint:
+    health:
+      show-details: always
+
 logging:
   level:
     org.example: DEBUG

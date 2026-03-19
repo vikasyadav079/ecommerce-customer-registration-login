@@ -39,7 +39,17 @@
       "Bash(test:*)",
       "Bash(echo:*)",
       "Bash(dir:*)",
-      "Bash(git:*)"
+      "Bash(git:*)",
+      "Bash(curl -s \"https://search.maven.org/solrsearch/select?q=g:com.bucket4j+a:bucket4j_jdk17-core&rows=5&wt=json\" | python -c \"import sys,json; data=json.load\\(sys.stdin\\); [print\\(d['id'], d['latestVersion']\\) for d in data['response']['docs']]\" 2>&1)",
+      "Bash(curl -s \"https://search.maven.org/solrsearch/select?q=g:com.bucket4j&rows=20&wt=json\" | python -c \"import sys,json; data=json.load\\(sys.stdin\\); [print\\(d['id'], d.get\\('latestVersion',''\\)\\) for d in data['response']['docs']]\" 2>&1)",
+      "Bash(curl -s \"https://search.maven.org/solrsearch/select?q=g:com.bucket4j+a:bucket4j_jdk17-core&core=gav&rows=20&wt=json\" | python -c \"import sys,json; data=json.load\\(sys.stdin\\); [print\\(d['v']\\) for d in data['response']['docs']]\" 2>&1)",
+      "Bash(cd \"D:/Workspace/IntellijProjects/ECommerce\" && mvn dependency:resolve -q 2>&1)",
+      "Bash(cd \"D:/Workspace/IntellijProjects/ECommerce\" && mvn test -q 2>&1)",
+      "Bash(docker exec:*)",
+      "Bash(docker compose:*)",
+      "Bash(netstat -ano | grep \":5432\" 2>&1)",
+      "Bash(tasklist:*)",
+      "Bash(powershell:*)"
     ]
   }
 }
