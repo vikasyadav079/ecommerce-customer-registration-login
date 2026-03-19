@@ -92,6 +92,17 @@ management:
   metrics:
     tags:
       application: ${spring.application.name}
+  info:
+    env:
+      enabled: true
+
+# Application Info
+info:
+  app:
+    name: ecommerce-ciam
+    description: E-Commerce Customer Identity and Access Management API
+    version: 1.0.0
+    java-version: ${java.version}
 
 # SpringDoc OpenAPI
 springdoc:

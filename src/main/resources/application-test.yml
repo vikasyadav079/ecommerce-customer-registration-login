@@ -29,6 +29,11 @@ spring:
   session:
     store-type: none
 
+management:
+  endpoint:
+    health:
+      show-details: always
+
 logging:
   level:
     root: WARN

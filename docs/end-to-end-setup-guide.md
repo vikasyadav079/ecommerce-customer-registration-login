@@ -453,6 +453,12 @@ docker exec ecommerce-kafka /opt/kafka/bin/kafka-broker-api-versions.sh \
 # Expected: shows broker version info (3.8.x)
 ```
 
+> **Windows PowerShell:** `2>/dev/null` is not supported. Use either:
+> ```powershell
+> docker exec ecommerce-kafka /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 2>$null | Select-Object -First 3
+> ```
+> Or run the command from Git Bash / WSL where the original syntax works.
+
 ### 5.5 Verify OpenSearch
 
 ```bash
@@ -563,6 +569,11 @@ Make sure Docker Compose infrastructure is running (Step 4), then:
 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
+> **Windows PowerShell:** The `-D` flag argument must be quoted or PowerShell misparses it:
+> ```powershell
+> mvn spring-boot:run "-Dspring-boot.run.profiles=dev"
+> ```
+
 ### 8.3 What Happens at Startup
 
 Watch the startup log — each phase should complete successfully:
@@ -629,6 +640,13 @@ curl -s http://localhost:8080/actuator/health | python3 -m json.tool
 
 > If `db` shows `DOWN`, PostgreSQL is not reachable. Verify Docker is running and check Step 5.2.
 > If `redis` shows `DOWN`, Redis is not reachable. Verify Docker is running and check Step 5.3.
+> If the response shows `{"status":"UP"}` but no `components` key, the health details are hidden. Add the following to `src/main/resources/application-dev.yml` and restart:
+> ```yaml
+> management:
+>   endpoint:
+>     health:
+>       show-details: always
+> ```
 
 ### 9.2 Liveness Probe
 
@@ -678,6 +696,21 @@ curl -s http://localhost:8080/actuator/prometheus | head -20
 curl -s http://localhost:8080/actuator/info | python3 -m json.tool
 # Expected: {"app": {"name": "ecommerce-ciam", ...}}
 ```
+
+> **If the response is `{}`** (empty), two things are missing. Add to `src/main/resources/application.yml` under the `management:` block and restart:
+> ```yaml
+> management:
+>   info:
+>     env:
+>       enabled: true
+>
+> info:
+>   app:
+>     name: ecommerce-ciam
+>     description: E-Commerce Customer Identity and Access Management API
+>     version: 1.0.0
+>     java-version: ${java.version}
+> ```
 
 ### 9.8 Verify Flyway Ran Correctly (Database Check)
 
@@ -760,6 +793,12 @@ docker run -d \
 >   --network host \
 >   ecommerce-ciam:local
 > ```
+
+> **If you get a name conflict error** (`container name "/ecommerce-app" is already in use`), a previous container still exists. Remove it first:
+> ```bash
+> docker rm -f ecommerce-app
+> ```
+> Then re-run the `docker run` command above.
 
 ### 10.3 Check Container Logs
 

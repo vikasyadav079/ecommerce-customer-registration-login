@@ -28,6 +28,11 @@ app:
       allowed-origins:
         - https://staging.ecommerce.com
 
+management:
+  endpoint:
+    health:
+      show-details: when-authorized
+
 logging:
   level:
     org.example: INFO
